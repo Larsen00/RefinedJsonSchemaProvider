@@ -40,6 +40,38 @@ module TypeProviderTests =
                "inner": { "type": "object", "properties": { "x": { "type": "integer" } }, "required": ["x"] } },
              "required": ["id", "inner"] }"""
 
+    // Two different objects further down that share the property name next.
+    let private sameNameGrandchildren =
+        """{ "type": "object",
+             "properties": {
+               "a": { "type": "object", "properties": {
+                        "next": { "type": "object", "properties": { "p": { "type": "integer" } }, "required": ["p"] } },
+                      "required": ["next"] },
+               "b": { "type": "object", "properties": {
+                        "next": { "type": "object", "properties": { "q": { "type": "boolean" } }, "required": ["q"] } },
+                      "required": ["next"] } },
+             "required": ["a", "b"] }"""
+
+    let nestedTypeTests =
+        testList
+            "Nested types"
+            // Nesting every descendant would give the root two types named nextObj.
+            [ test "an object type nests only the types of its own properties, as in the original" {
+                  let root = provide sameNameGrandchildren
+                  let names = root.GetNestedTypes() |> Array.map (fun t -> t.Name) |> Array.sort
+                  Expect.equal names [| "aObj"; "bObj" |] "nested types of the root"
+              }
+
+              test "each next type sits under its own parent and keeps its own property" {
+                  let root = provide sameNameGrandchildren
+                  let aNext = nested (nested root "aObj") "nextObj"
+                  let bNext = nested (nested root "bObj") "nextObj"
+                  Expect.equal (aNext.GetProperty("p").PropertyType) typeof<int> "a.next.p"
+                  Expect.equal (bNext.GetProperty("q").PropertyType) typeof<bool> "b.next.q"
+                  Expect.equal ((nested root "aObj").GetProperty("next").PropertyType) aNext "a.next"
+                  Expect.equal ((nested root "bObj").GetProperty("next").PropertyType) bNext "b.next"
+              } ]
+
     let objectRootTests =
         testList
             "Object root"
@@ -182,4 +214,4 @@ module TypeProviderTests =
               } ]
 
     [<Tests>]
-    let tests = testList "TypeProviderTests" [ objectRootTests; otherRootTests ]
+    let tests = testList "TypeProviderTests" [ objectRootTests; nestedTypeTests; otherRootTests ]

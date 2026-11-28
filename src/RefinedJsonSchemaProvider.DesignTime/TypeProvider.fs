@@ -177,11 +177,13 @@ module TypeProvider =
                 |> List.collect (fun (propertyName, propertyNode) ->
                     buildTypeMapHelper context "Obj" propertyName propertyNode)
 
-            nestedTypes
-            |> List.iter (fun (_, nestedType) -> providedType.AddMember nestedType)
-
             // The object's own provided type is added too, so convert works on the object itself.
             let typeMap = Map.ofList ((keywords.common.Path, providedType) :: nestedTypes)
+
+            // Only the objects of its own properties are nested here; deeper ones sit in those.
+            properties
+            |> List.collect (fun (_, propertyNode) -> extractNestedClasses propertyNode)
+            |> List.iter (fun (nestedKeywords, _) -> providedType.AddMember typeMap[nestedKeywords.common.Path])
             let conversion = convert context typeMap schemaNode
 
             createProvidedProperties context typeMap schemaNode
