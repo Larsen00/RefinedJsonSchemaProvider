@@ -607,6 +607,10 @@ module NodeConversions =
             let choice1, choice2 = cases.[0], cases.[1]
             // #endregion oneof-cases
 
+            // #elide-start oneof-part1
+            // #elide-end oneof-part1
+            // #endregion oneof-part1
+            // #elide-end oneof-part2
             // #omit-end buildOneOfConversion
             // #region oneof-to-runtime
             let toRuntime =
@@ -628,10 +632,6 @@ module NodeConversions =
                 // #elide-end buildOneOfConversion
             // #endregion oneof-to-runtime
 
-            // #elide-start oneof-part1
-            // #elide-end oneof-part1
-            // #endregion oneof-part1
-            // #elide-end oneof-part2
             // #region oneof-to-json
             let toJson =
                 // #elide-start buildOneOfConversion
