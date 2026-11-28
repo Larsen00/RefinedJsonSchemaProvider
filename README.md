@@ -16,7 +16,7 @@ let numbers = NonEmpty.Create((1uy, [ 2uy; 3uy ]))   // byte * byte list: an emp
 ```
 
 This is a fork of [JsonSchemaProvider](https://github.com/florenzen/JsonSchemaProvider) by Florian Lorenzen,
-extended as my master's thesis at DTU. It is research code, so the API can change.
+extended as my master's thesis at DTU.
 
 ## How it works
 
@@ -97,7 +97,6 @@ let grace = Person.Create(name = "Grace", tags = [ "navy" ])   // Result, since 
 
 A required JSON property gives a provided property of its plain type, and an optional one an option
 (`age : byte option`).
-`ToString()` on a value gives its JSON.
 
 ### Refined arrays
 
@@ -133,9 +132,7 @@ Rgb.ToTuple colour                               // (255uy, 128uy, 0uy)
 Rgb.ToList colour                                // [255uy; 128uy; 0uy]
 ```
 
-With `uniqueItems`, `Create` drops duplicates and `Parse` rejects them. Items are compared as
-instances, so objects that differ only in the order of their JSON properties count as duplicates. `uniqueItems`
-combined with `minItems` is checked at runtime.
+With `uniqueItems`, `Create` drops duplicates and `Parse` rejects them. 
 
 ### Refined integers
 
@@ -174,9 +171,6 @@ match Order.Parse json with
 
 let bank = Order.paymentCase1.Create(iban = "DK5000400440116243")
 ```
-
-The branch is found by validation, trying the branches in order. An instance that is valid against
-more than one branch is rejected, as the spec requires.
 
 ### Schema files
 
