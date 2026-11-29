@@ -238,7 +238,9 @@ module TypeProvider =
 
 
     // Builds the provided type the user gets back, chosen by the kind of root.
+    // #region root-match
     let run
+        // #elide-start
         (schema: JsonSchema)
         (schemaHashCode: int32)
         (assembly: Assembly)
@@ -258,7 +260,7 @@ module TypeProvider =
             ConversionCache = ConcurrentDictionary()
         }
 
-        // #region root-match
+        // #elide-end
         match parseJsonSchemaStructured schema schema with
         | JsonObject(keywords, _) as schemaNode ->
             buildTypeMap context "" typeName schemaNode

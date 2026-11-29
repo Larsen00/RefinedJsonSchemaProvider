@@ -1,17 +1,21 @@
 namespace RefinedJsonSchemaProvider
 
 // One module per JSON type, each with a Keywords record of common and type-specific keywords.
+// #region string-keywords
 // #region common-keywords
 module Common =
     type Keywords = {
-        // #elide-start
+        // #elide-start common-keywords
         Path: string
+        // #omit-start string-keywords
         // True when the node's own keywords, not its children's, need no runtime validation.
-        // #elide-end
+        // #elide-end common-keywords
         CanBeCompiled: bool
+        // #omit-end string-keywords
     }
 // #endregion
 
+// #omit-start string-keywords
 module JsonObject =
     type Specific = {
         Required: Map<string, bool>
@@ -44,6 +48,7 @@ module JsonNumber =
     }
     type Keywords = { common: Common.Keywords; specific: Specific }
 
+// #omit-end string-keywords
 module JsonString =
     type Specific = {
         MinLength: int option
@@ -52,6 +57,7 @@ module JsonString =
         Format: string option
     }
     type Keywords = { common: Common.Keywords; specific: Specific }
+// #endregion string-keywords
 
 module JsonBoolean =
     // JSON Schema has no boolean-specific keywords, so only common applies.
