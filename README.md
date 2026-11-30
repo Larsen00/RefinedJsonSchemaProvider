@@ -35,7 +35,11 @@ kinds:
 
 ## Install
 
-1. Unzip `RefinedJsonSchemaProvider` next to your F# project folder.
+1. Unzip the repository next to your F# project folder and name the folder
+   `RefinedJsonSchemaProvider`. A GitHub download unzips as
+   `RefinedJsonSchemaProvider-main\RefinedJsonSchemaProvider-main`, so move the inner folder up and
+   rename it. On Windows, keep the folder on a short path such as `C:\src` (see
+   [Windows: path too long](#windows-path-too-long)).
 2. Add this to your `.fsproj`:
 
    ```xml
@@ -63,6 +67,33 @@ kinds:
 1. Install the [.NET SDK 10](https://dotnet.microsoft.com/download).
 2. In the unzipped `RefinedJsonSchemaProvider` folder, run `dotnet build`.
 3. Run `dotnet test`.
+
+Ionide can make `dotnet build` or `dotnet test` fail while the project is open in VS Code, because it
+keeps the provider's DLL loaded. Disable or restart Ionide before running a command, or close the
+project in VS Code and build from the command line.
+
+The project has only been tested on Windows 11.
+
+### Windows: path too long
+
+Windows limits file paths to 260 characters by default. The longest path the build writes is
+`tests\RefinedJsonSchemaProvider.DesignTime.Tests\bin\Debug\net10.0\RefinedJsonSchemaProvider.DesignTime.Tests.exe`
+(113 characters) below the repository folder, so a folder path longer than about 145 characters
+fails with an error such as:
+
+```
+error MSB3030: Could not copy the file "...\obj\Debug\net10.0\apphost.exe" because it was not found.
+```
+
+This happens easily under OneDrive or with the doubled `-main` folder from a GitHub zip. Either move
+the folder to a short path such as `C:\src\RefinedJsonSchemaProvider`, or enable long paths once in an
+administrator PowerShell and open a new terminal:
+
+```powershell
+New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
+```
+
+Then delete the `bin` and `obj` folders and run `dotnet build` again.
 
 ## Usage
 
